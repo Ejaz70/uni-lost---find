@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIU Find - Karakoram International University Lost & Found Portal</title>
+    <meta name="description" content="Report lost and found items at Karakoram International University (KIU), match belongings automatically, and connect with finders/owners instantly.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Decorative background blobs -->
+    <div class="bg-gradient-decoration">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+        <div class="gradient-blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <img class="logo-img" src="https://www.bing.com/th/id/OIP.Mws4jHoKwVmf1BtnKOlRMAHaHG?w=193&h=185&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="KIU Logo" style="width: 38px; height: 38px; object-fit: contain; margin-right: 4px;">
+                <span>KIU</span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+                    <!-- Light Mode Icon (Sun) -->
+                    <svg id="theme-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Dark Mode Icon (Moon) -->
+                    <svg id="theme-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="btn btn-secondary btn-lost-trigger">Report Lost</button>
+                <button class="btn btn-primary btn-found-trigger">Report Found</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Recover What's Yours.<br>Return What's Found.</h1>
+            <p class="hero-subtitle">The official smart lost and found system for Karakoram International University (KIU). Instantly report lost belongings, find recovered items, and get auto-matched in seconds.</p>
+            <div class="hero-cta">
+                <button class="btn btn-lost btn-lost-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    I Lost Something
+                </button>
+                <button class="btn btn-found btn-found-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    I Found Something
+                </button>
+            </div>
+
+            <!-- Stats Dashboard Row -->
+            <div class="stats-container">
+                <div class="stat-card stat-lost">
+                    <div class="stat-number" id="stat-lost-count">0</div>
+                    <div class="stat-label">Active Lost Reports</div>
+                </div>
+                <div class="stat-card stat-found">
+                    <div class="stat-number" id="stat-found-count">0</div>
+                    <div class="stat-label">Items Found & Recovered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-resolved-count">0</div>
+                    <div class="stat-label">Belongings Reunited</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard / Browse Section -->
+        <section class="dashboard-section">
+            <div class="dashboard-title-row">
+                <h2>Browse Campus Reports</h2>
+            </div>
+
+            <!-- Filters and Search Toolbar -->
+            <div class="toolbar">
+                <div class="search-box">
+                    <div class="search-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
+                    <input type="text" id="search-bar" class="search-input" placeholder="Search by item title, description or details...">
+                </div>
+
+                <div class="filters-group">
+                    <select id="filter-category" class="select-filter">
+                        <option value="all">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Books & Stationery">Books & Stationery</option>
+                        <option value="Keys & Cards">Keys & Cards</option>
+                        <option value="Wallets & IDs">Wallets & IDs</option>
+                        <option value="Clothing & Accessories">Clothing & Accessories</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select id="filter-location" class="select-filter">
+                        <option value="all">All Locations</option>
+                        <option value="KIU Central Library">KIU Central Library</option>
+                        <option value="Main Cafeteria">Main Cafeteria</option>
+                        <option value="Science Lecture Block">Science Block</option>
+                        <option value="Humanities Lecture Block">Humanities Block</option>
+                        <option value="KIU Sports Complex">KIU Sports Complex</option>
+                        <option value="Main Campus Garden">Campus Garden</option>
+                        <option value="Student Services Centre">Student Center</option>
+                    </select>
+
+                    <div class="status-toggle">
+                        <button class="status-btn active" data-status="all">All</button>
+                        <button class="status-btn" data-status="lost">Lost</button>
+                        <button class="status-btn" data-status="found">Found</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listings Grid -->
+            <div class="grid-container" id="listings-grid">
+                <!-- Javascript will render cards here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <a href="#" class="logo">
+                    <img class="logo-img" src="https://www.bing.com/th/id/OIP.Mws4jHoKwVmf1BtnKOlRMAHaHG?w=193&h=185&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="KIU Logo" style="width: 38px; height: 38px; object-fit: contain; margin-right: 4px;">
+                    <span>KIU Find</span>
+                </a>
+            </div>
+            <p>&copy; 2026 Karakoram International University (KIU) Safety & Student Services. Helping make campuses feel closer.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+
+    <!-- Report Lost Modal -->
+    <div id="modal-lost" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Report Lost Belonging</h3>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-lost" class="item-form">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label" for="lost-title">Item Title *</label>
+                            <input type="text" id="lost-title" class="form-control" placeholder="e.g., Apple MacBook Air M2, Black Leather Wallet" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lost-category">Category *</label>
+                            <select id="lost-category" class="form-control" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Books & Stationery">Books & Stationery</option>
+                                <option value="Keys & Cards">Keys & Cards</option>
+                                <option value="Wallets & IDs">Wallets & IDs</option>
+                                <option value="Clothing & Accessories">Clothing & Accessories</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lost-location">Last Seen Location *</label>
+                            <select id="lost-location" class="form-control" required>
+                                <option value="" disabled selected>Select Location</option>
+                                <option value="KIU Central Library">KIU Central Library</option>
+                                <option value="Main Cafeteria">Main Cafeteria</option>
+                                <option value="Science Lecture Block">Science Block</option>
+                                <option value="Humanities Lecture Block">Humanities Block</option>
+                                <option value="KIU Sports Complex">KIU Sports Complex</option>
+                                <option value="Main Campus Garden">Campus Garden</option>
+                                <option value="Student Services Centre">Student Center</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lost-date">Date Lost *</label>
+                            <input type="date" id="lost-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lost-reward">Reward (Optional)</label>
+                            <input type="text" id="lost-reward" class="form-control" placeholder="e.g., Rs. 1000 or Treat">
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="lost-desc">Item Description & Identifiers *</label>
+                            <textarea id="lost-desc" class="form-control" placeholder="Provide distinct characteristics like color, marks, model, serial number, wallpaper details..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Item Photo (Recommended)</label>
+                            <div class="file-upload-box" id="upload-lost-box">
+                                <div class="file-upload-icon">📷</div>
+                                <div class="file-upload-text">Drag and drop or <span>browse file</span></div>
+                                <input type="file" id="lost-image" class="file-input" accept="image/*">
+                                <div class="image-preview-container" id="preview-lost-container">
+                                    <img id="preview-lost-img" src="" alt="Lost Item Preview">
+                                    <button type="button" class="remove-preview" id="btn-remove-lost-preview">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group full-width" style="margin-top: 10px; margin-bottom: 0;">
+                            <h4 style="font-size: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 12px;">Contact Information</h4>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lost-contact-name">Your Name *</label>
+                            <input type="text" id="lost-contact-name" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lost-contact-phone">Phone Number *</label>
+                            <input type="tel" id="lost-contact-phone" class="form-control" placeholder="03XXXXXXXXX" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="lost-contact-email">Email Address *</label>
+                            <input type="email" id="lost-contact-email" class="form-control" placeholder="john.doe@university.edu" required>
+                        </div>
+                    </div>
+                    <div class="form-footer">
+                        <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Post Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Found Modal -->
+    <div id="modal-found" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Report Found Belonging</h3>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-found" class="item-form">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label" for="found-title">Item Title *</label>
+                            <input type="text" id="found-title" class="form-control" placeholder="e.g., Keys with Red Tag, Black Casio Calculator" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="found-category">Category *</label>
+                            <select id="found-category" class="form-control" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Books & Stationery">Books & Stationery</option>
+                                <option value="Keys & Cards">Keys & Cards</option>
+                                <option value="Wallets & IDs">Wallets & IDs</option>
+                                <option value="Clothing & Accessories">Clothing & Accessories</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="found-location">Where Found *</label>
+                            <select id="found-location" class="form-control" required>
+                                <option value="" disabled selected>Select Location</option>
+                                <option value="KIU Central Library">KIU Central Library</option>
+                                <option value="Main Cafeteria">Main Cafeteria</option>
+                                <option value="Science Lecture Block">Science Block</option>
+                                <option value="Humanities Lecture Block">Humanities Block</option>
+                                <option value="KIU Sports Complex">KIU Sports Complex</option>
+                                <option value="Main Campus Garden">Campus Garden</option>
+                                <option value="Student Services Centre">Student Center</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="found-date">Date Found *</label>
+                            <input type="date" id="found-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="found-safe-storage">Safe Storage Location *</label>
+                            <input type="text" id="found-safe-storage" class="form-control" placeholder="e.g., Left at Library Desk, With Finder" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="found-desc">Item Description & Safe Details *</label>
+                            <textarea id="found-desc" class="form-control" placeholder="Provide distinct characteristics like color, brand, condition. Do not reveal secret details (e.g., passcode or specific content inside) to avoid false ownership claims..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Item Photo (Recommended)</label>
+                            <div class="file-upload-box" id="upload-found-box">
+                                <div class="file-upload-icon">📷</div>
+                                <div class="file-upload-text">Drag and drop or <span>browse file</span></div>
+                                <input type="file" id="found-image" class="file-input" accept="image/*">
+                                <div class="image-preview-container" id="preview-found-container">
+                                    <img id="preview-found-img" src="" alt="Found Item Preview">
+                                    <button type="button" class="remove-preview" id="btn-remove-found-preview">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group full-width" style="margin-top: 10px; margin-bottom: 0;">
+                            <h4 style="font-size: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 12px;">Contact Information</h4>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="found-contact-name">Your Name *</label>
+                            <input type="text" id="found-contact-name" class="form-control" placeholder="Sarah Khan" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="found-contact-phone">Phone Number *</label>
+                            <input type="tel" id="found-contact-phone" class="form-control" placeholder="03XXXXXXXXX" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="found-contact-email">Email Address *</label>
+                            <input type="email" id="found-contact-email" class="form-control" placeholder="sarah.khan@university.edu" required>
+                        </div>
+                    </div>
+                    <div class="form-footer">
+                        <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Post Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Details Modal -->
+    <div id="modal-details" class="modal-overlay">
+        <div class="modal-content" style="max-width: 750px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="details-modal-title">Item Details</h3>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-modal-grid">
+                    <div class="detail-img-container">
+                        <img id="details-img" src="" alt="Item Image">
+                    </div>
+                    <div class="detail-info">
+                        <div>
+                            <div class="detail-header-tags">
+                                <span id="details-badge" class="badge">Status</span>
+                                <span id="details-category-tag" class="item-category-tag" style="position:static;">Category</span>
+                            </div>
+                            <h4 id="details-title" style="font-size: 1.3rem; margin-bottom: 10px; font-weight: 700;">Item Name</h4>
+                            
+                            <div class="detail-desc-block">
+                                <div class="detail-desc-label">Description</div>
+                                <div class="detail-desc-content" id="details-desc">Description of the item.</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="detail-meta-list">
+                                <div class="detail-meta-row">
+                                    <span>Location</span>
+                                    <span id="details-location">Library</span>
+                                </div>
+                                <div class="detail-meta-row">
+                                    <span>Date Reported</span>
+                                    <span id="details-date">2026-06-20</span>
+                                </div>
+                                <div class="detail-meta-row" id="details-storage-row">
+                                    <span>Safe Storage</span>
+                                    <span id="details-storage">With Finder</span>
+                                </div>
+                                <div class="detail-meta-row" id="details-reward-row">
+                                    <span>Reward Offered</span>
+                                    <span id="details-reward">No Reward</span>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 8px; margin-top: 1rem;">
+                                <a id="details-contact-btn" href="" class="btn btn-primary" style="flex-grow: 1;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                    Contact Finder
+                                </a>
+                                <button id="details-resolve-btn" class="btn btn-secondary" title="Mark this item as resolved/returned">
+                                    Mark as Returned
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Potential Matches Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <div id="drawer-matches" class="drawer-overlay">
+        <div class="drawer-header">
+            <h3 class="modal-title">Matching Items Found!</h3>
+            <button class="modal-close" id="btn-close-drawer">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <div class="match-alert-box">
+                <div class="match-alert-title">
+                    <span>💡</span> Smart Auto-Matching
+                </div>
+                We scanned existing reports and found items that closely match your submission. View them below to see if they are a match!
+            </div>
+            
+            <div class="match-list" id="drawer-match-list">
+                <!-- Javascript will populate matches here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>

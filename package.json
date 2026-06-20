@@ -1,0 +1,15 @@
+{
+  "name": "unifind-lost-and-found",
+  "version": "1.0.0",
+  "description": "Smart University Lost & Found Portal - Glassmorphism SPA",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "npx -y http-server . -p 3000"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}
